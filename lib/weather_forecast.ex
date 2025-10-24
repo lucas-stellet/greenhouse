@@ -1,6 +1,7 @@
 defmodule WeatherForecast do
-  def get_city_temperature(city) when is_binary(city) do
-    adapter_impl().get_city_temperature(city)
+  @moduledoc false
+  def get_city_forecast_bulletin(city) when is_binary(city) do
+    adapter_impl().get_city_forecast_bulletin(city)
   end
 
   def adapter_impl do
