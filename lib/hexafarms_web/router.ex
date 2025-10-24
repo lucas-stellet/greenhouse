@@ -17,7 +17,7 @@ defmodule HexafarmsWeb.Router do
   scope "/", HexafarmsWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", DashboardLive, :dashboard
   end
 
   # Other scopes may use custom stacks.
