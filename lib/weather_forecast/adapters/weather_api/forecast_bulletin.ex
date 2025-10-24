@@ -1,58 +1,31 @@
-defimpl WeatherForecast.Protocols.ForecastBulletin,
-  for: WeatherForecast.Adapters.WeatherApi.ForecastBulletin do
-  def feelslike(%{
-        "current" => %{
-          "feelslike_c" => feelslike
-        }
-      }),
-      do: feelslike
+defmodule WeatherForecast.Adapters.WeatherApi.ForecastBulletin do
+  @moduledoc false
 
-  def temp(%{
-        "current" => %{
-          "temp_c" => temp
-        }
-      }),
-      do: temp
+  defstruct [
+    :feelslike,
+    :temp,
+    :city,
+    :humidity,
+    :precip_mm
+  ]
 
-  def country(%{
-        "location" => %{
-          "country" => country
-        }
-      }),
-      do: country
+  def new!(payload) do
+    struct!(__MODULE__,
+      feelslike: feelslike(payload),
+      temp: temp(payload),
+      city: city(payload),
+      humidity: humidity(payload),
+      precip_mm: precip_mm(payload)
+    )
+  end
 
-  def region(%{
-        "location" => %{
-          "region" => region
-        }
-      }),
-      do: region
+  def feelslike(%{"current" => %{"feelslike_c" => feelslike}}), do: feelslike
 
-  def city(%{
-        "location" => %{
-          "name" => city
-        }
-      }),
-      do: city
+  def temp(%{"current" => %{"temp_c" => temp}}), do: temp
 
-  def lat(%{
-        "location" => %{
-          "lat" => lat
-        }
-      }),
-      do: lat
+  def city(%{"location" => %{"name" => city}}), do: city
 
-  def long(%{
-        "location" => %{
-          "long" => long
-        }
-      }),
-      do: long
+  def humidity(%{"current" => %{"humidity" => humidity}}), do: humidity
 
-  def localtime(%{
-        "location" => %{
-          "localtime" => localtime
-        }
-      }),
-      do: localtime
+  def precip_mm(%{"current" => %{"precip_mm" => precip_mm}}), do: precip_mm
 end

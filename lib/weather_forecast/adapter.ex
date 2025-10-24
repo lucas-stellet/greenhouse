@@ -1,6 +1,5 @@
 defmodule WeatherForecast.Adapter do
   @moduledoc false
-  alias WeatherForecast.ForecastBulletin
 
-  @callback get_city_temperature(String.t()) :: {:ok, ForecastBulletin.t()} | {:error, any()}
+  @callback get_city_forecast_bulletin(String.t()) :: {:ok, struct()} | {:error, any()}
 end

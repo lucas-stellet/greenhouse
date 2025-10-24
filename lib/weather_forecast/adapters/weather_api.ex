@@ -1,12 +1,13 @@
 defmodule WeatherForecast.Adapters.WeatherApi do
+  @moduledoc false
   @behaviour WeatherForecast.Adapter
 
-  alias WeatherForecast.Protocols.ForecastBulletin
+  alias WeatherForecast.Adapters.WeatherApi.ForecastBulletin
 
   require Logger
 
   @impl true
-  def get_city_temperature(city) do
+  def get_city_forecast_bulletin(city) do
     "current.json"
     |> base_api()
     |> put_params(q: city)
@@ -15,15 +16,11 @@ defmodule WeatherForecast.Adapters.WeatherApi do
   end
 
   defp handle_with_response({:ok, %Req.Response{status: 200, body: body}}) do
-    {:ok}
+    {:ok, ForecastBulletin.new!(body)}
   end
 
   defp handle_with_response(
-         {:ok,
-          %Req.Response{
-            status: status_code,
-            body: %{"error" => %{"code" => code, "message" => message}}
-          }}
+         {:ok, %Req.Response{status: status_code, body: %{"error" => %{"code" => code, "message" => message}}}}
        )
        when status_code in 400..499 do
     Logger.error("WeatherApi response error: #{code} - #{message}")
