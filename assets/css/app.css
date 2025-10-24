@@ -100,6 +100,167 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* Make LiveView wrapper divs transparent for layout */
-[data-phx-session], [data-phx-teleported-src] { display: contents }
+[data-phx-session],
+[data-phx-teleported-src] {
+  display: contents
+}
 
-/* This file is for your main application CSS */
+
+
+@layer base {
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+
+  /* Custom keyframe animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes bounce-down {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
+  /* Stat icon hover effect */
+  .stat-icon-hover:hover {
+    transform: scale(1.2) rotate(10deg);
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+
+  /* Fruit SVG hover effect */
+  .fruit-svg-hover:hover {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  /* Progress bar pulse animation */
+  .progress-pulse {
+    animation: pulse-slow 2s ease-in-out infinite;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+}
+
+/* ========================================
+   PHOENIX LIVEVIEW SPECIFIC
+   ======================================== */
+
+/* Loading states */
+.phx-click-loading,
+.phx-submit-loading,
+.phx-change-loading {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+/* Disconnected state */
+.phx-disconnected {
+  cursor: wait;
+}
+
+.phx-disconnected * {
+  pointer-events: none;
+}
+
+/* Modal backdrop */
+.phx-modal {
+  position: fixed;
+  z-index: 50;
+}
+
+.phx-modal-content {
+  z-index: 51;
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+/* Reduce animation intensity on mobile */
+@media (max-width: 768px) {
+  .fruit-svg-hover:hover {
+    transform: scale(1.05) rotate(3deg);
+  }
+
+  .stat-icon-hover:hover {
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+/* Disable animations if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* Hide navigation elements when printing */
+  .drawer-side,
+  .navbar {
+    display: none !important;
+  }
+}
