@@ -38,7 +38,11 @@ defmodule HexafarmsWeb.Layouts do
     <main class="min-h-screen">
       <.flash_group flash={@flash} />
 
-      {render_slot(@inner_block)}
+      <.topbar />
+
+      <div class="p-4 lg:p-8">
+        {render_slot(@inner_block)}
+      </div>
     </main>
     """
   end
@@ -160,7 +164,7 @@ defmodule HexafarmsWeb.Layouts do
           >
             <div class="w-10 rounded-full bg-success text-success-content flex items-center justify-center font-bold">
               <div class="avatar placeholder mt-1.5">
-                <span class="text-sm font-bold">AG</span>
+                <span class="text-sm font-bold">LS</span>
               </div>
             </div>
           </label>
@@ -244,6 +248,47 @@ defmodule HexafarmsWeb.Layouts do
         </div>
       </div>
     </header>
+    """
+  end
+
+  attr :id, :string, required: true
+  slot :title, required: true, doc: "the title of the section"
+  slot :inner_block, required: true
+
+  def section(assigns) do
+    ~H"""
+    <section
+      id={@id}
+      class="p-4 lg:p-6 my-4"
+    >
+      <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+        <.section_icon id={@id} />
+
+        {render_slot(@title)}
+      </h3>
+
+      {render_slot(@inner_block)}
+    </section>
+    """
+  end
+
+  attr :id, :atom, required: true
+
+  def section_icon(%{id: "environmental-conditions"} = assigns) do
+    ~H"""
+    <.icon name="hero-cube-transparent" class="h-7 w-7 text-success" />
+    """
+  end
+
+  def section_icon(%{id: "general-information"} = assigns) do
+    ~H"""
+    <.icon name="hero-book-open" class="h-7 w-7 text-success" />
+    """
+  end
+
+  def section_icon(%{id: "growing-benches"} = assigns) do
+    ~H"""
+    <.icon name="hero-chart-bar" class="h-7 w-7 text-success" />
     """
   end
 end
