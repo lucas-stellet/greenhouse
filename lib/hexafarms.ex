@@ -118,7 +118,7 @@ defmodule Hexafarms do
 
   @spec list_benches(integer()) :: {:ok, %{benches: list(bench())}} | {:error, String.t()}
   def list_benches(_greenhouse_id) do
-    Process.sleep(2000)
+    Process.sleep(3000)
 
     {:ok,
      %{
@@ -142,7 +142,7 @@ defmodule Hexafarms do
   @spec get_greenhouse_environment_conditions(integer()) ::
           {:ok, %{environment_conditions: environment_conditions()}} | {:error, String.t()}
   def get_greenhouse_environment_conditions(_greenhouse_id) do
-    Process.sleep(1000)
+    Process.sleep(2000)
 
     {:ok, %{environment_conditions: %{temperature: 24.5, humidity: 60, co2_levels: 400, soil_moisture: 72}}}
   end
