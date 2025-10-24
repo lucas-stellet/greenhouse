@@ -54,6 +54,42 @@ defmodule Hexafarms do
     }
   ]
 
+  @type environment_conditions :: %{
+          temperature: float(),
+          humidity: pos_integer(),
+          co2_levels: pos_integer(),
+          soil_moisture: pos_integer()
+        }
+
+  @type bench :: %{
+          reference: String.t(),
+          plants_active: pos_integer(),
+          growth_status: String.t(),
+          soil_moisture: pos_integer()
+        }
+
+  @type weather_forecast :: %{
+          location: String.t(),
+          humidity: pos_integer(),
+          precipation: pos_integer(),
+          temperature: pos_integer(),
+          feels_like: pos_integer()
+        }
+
+  @type greenhouse :: %{
+          id: pos_integer(),
+          name: String.t(),
+          location: String.t(),
+          reference: String.t(),
+          location_code: String.t(),
+          crop: String.t(),
+          variety: String.t(),
+          supervisor: String.t(),
+          planting_date: Date.t()
+        }
+
+  @spec fetch_greenhouse_data(integer()) ::
+          {:ok, greenhouse()} | {:error, String.t()}
   def fetch_greenhouse_data(greenhouse_id) do
     greenhouse = Enum.find(@greenhouses, fn gh -> gh.id == greenhouse_id end)
 
@@ -65,14 +101,6 @@ defmodule Hexafarms do
       {:error, "Greenhouse not found"}
     end
   end
-
-  @type weather_forecast :: %{
-          location: String.t(),
-          humidity: pos_integer(),
-          precipation: pos_integer(),
-          temperature: pos_integer(),
-          feels_like: pos_integer()
-        }
 
   @spec get_area_weather_forecast(String.t()) ::
           {:ok, weather_forecast()} | {:error, String.t()}
@@ -88,6 +116,7 @@ defmodule Hexafarms do
     end
   end
 
+  @spec list_benches(integer()) :: {:ok, %{benches: list(bench())}} | {:error, String.t()}
   def list_benches(_greenhouse_id) do
     Process.sleep(2000)
 
@@ -110,6 +139,8 @@ defmodule Hexafarms do
      }}
   end
 
+  @spec get_greenhouse_environment_conditions(integer()) ::
+          {:ok, %{environment_conditions: environment_conditions()}} | {:error, String.t()}
   def get_greenhouse_environment_conditions(_greenhouse_id) do
     Process.sleep(1000)
 
