@@ -6,7 +6,6 @@ defmodule HexafarmsWeb.DashboardLive.Components do
   attr :measurement, :string, required: true
   attr :unit, :string, required: true
   slot :icon
-  slot :trend
 
   def stats_card(assigns) do
     ~H"""
@@ -16,9 +15,6 @@ defmodule HexafarmsWeb.DashboardLive.Components do
       <div class="text-3xl text-gray-800 stat-value">
         <span>{@measurement}</span><span class="text-2xl">{@unit}</span>
       </div>
-      <div class="text-gray-500 stat-desc">
-        {render_slot(@trend)}
-      </div>
     </div>
     """
   end
@@ -26,6 +22,21 @@ defmodule HexafarmsWeb.DashboardLive.Components do
   def temperature_gauge_icon(assigns) do
     ~H"""
     <div class="stat-figure text-rose-500">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-10 h-10 cursor-pointer stat-icon"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M12 2C11.4477 2 11 2.44772 11 3V15.1707C10.0749 15.5825 9.4 16.5135 9.4 17.6C9.4 19.0359 10.5641 20.2 12 20.2C13.4359 20.2 14.6 19.0359 14.6 17.6C14.6 16.5135 13.9251 15.5825 13 15.1707V3C13 2.44772 12.5523 2 12 2ZM8 3C8 1.34315 9.34315 0 11 0H13C14.6569 0 16 1.34315 16 3V13.874C17.1956 15.0659 18 16.7421 18 18.6C18 21.5928 15.5928 24 12.6 24H11.4C8.40721 24 6 21.5928 6 18.6C6 16.7421 6.80437 15.0659 8 13.874V3Z" />
+      </svg>
+    </div>
+    """
+  end
+
+  def feels_like_gauge_icon(assigns) do
+    ~H"""
+    <div class="text-blue-500 stat-figure">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="w-10 h-10 cursor-pointer stat-icon"
@@ -78,6 +89,28 @@ defmodule HexafarmsWeb.DashboardLive.Components do
         fill="currentColor"
       >
         <path d="M19 21H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2zM5 5v14h14V5H5zm2 12h10v-2H7v2zm0-4h10v-2H7v2zm0-4h10V7H7v2z" />
+      </svg>
+    </div>
+    """
+  end
+
+  def precipitation_gauge_icon(assigns) do
+    ~H"""
+    <div class="text-blue-500 stat-figure">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-10 h-10 cursor-pointer stat-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+        <line x1="7" y1="19" x2="7" y2="22" />
+        <line x1="11" y1="19" x2="11" y2="22" />
+        <line x1="15" y1="19" x2="15" y2="22" />
       </svg>
     </div>
     """
