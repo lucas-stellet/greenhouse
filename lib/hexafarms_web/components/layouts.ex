@@ -254,6 +254,7 @@ defmodule HexafarmsWeb.Layouts do
   attr :id, :string, required: true
   attr :loading, :boolean, default: false
   slot :title, required: true, doc: "the title of the section"
+  slot :action, doc: "the action button for the section"
   slot :inner_block
 
   def section(%{loading: true} = assigns) do
@@ -263,8 +264,8 @@ defmodule HexafarmsWeb.Layouts do
       class="p-4 my-4 lg:p-6"
     >
       <h3 class="flex items-center gap-3 mb-6 text-2xl font-bold text-gray-800">
-        <div class="w-7 h-7 bg-gray-200 rounded animate-pulse"></div>
-        <div class="w-48 h-7 bg-gray-200 rounded animate-pulse"></div>
+        <div class="bg-gray-200 rounded w-7 h-7 animate-pulse"></div>
+        <div class="w-48 bg-gray-200 rounded h-7 animate-pulse"></div>
       </h3>
 
       {render_slot(@inner_block)}
@@ -278,11 +279,15 @@ defmodule HexafarmsWeb.Layouts do
       id={@id}
       class="p-4 my-4 lg:p-6"
     >
-      <h3 class="flex items-center gap-3 mb-6 text-2xl font-bold text-gray-800">
-        <.section_icon id={@id} />
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="flex items-center gap-3 text-2xl font-bold text-gray-800">
+          <.section_icon id={@id} />
 
-        {render_slot(@title)}
-      </h3>
+          {render_slot(@title)}
+        </h3>
+
+        <div>{render_slot(@action)}</div>
+      </div>
 
       {render_slot(@inner_block)}
     </section>
