@@ -96,13 +96,13 @@ defmodule Hexafarms do
            reference: "Bench A1",
            plants_active: 120,
            growth_status: "Healthy",
-           soil_moisture: "75%"
+           soil_moisture: 75
          },
          %{
            reference: "Bench B2",
            plants_active: 95,
            growth_status: "Moderate",
-           soil_moisture: "60%"
+           soil_moisture: 60
          }
        ]
      }}
