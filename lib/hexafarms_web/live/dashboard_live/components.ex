@@ -8,15 +8,15 @@ defmodule HexafarmsWeb.DashboardLive.Components do
   slot :icon
   slot :trend
 
-  def environmental_stats_card(assigns) do
+  def stats_card(assigns) do
     ~H"""
-    <div class="stat bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow fade-in fade-in-delay-1">
+    <div class="transition-shadow bg-white shadow-lg stat rounded-2xl hover:shadow-xl fade-in fade-in-delay-1">
       {render_slot(@icon)}
-      <div class="stat-title text-gray-600 font-medium">{@title}</div>
-      <div class="stat-value text-3xl text-gray-800">
+      <div class="font-medium text-gray-600 stat-title">{@title}</div>
+      <div class="text-3xl text-gray-800 stat-value">
         <span>{@measurement}</span><span class="text-2xl">{@unit}</span>
       </div>
-      <div class="stat-desc text-gray-500">
+      <div class="text-gray-500 stat-desc">
         {render_slot(@trend)}
       </div>
     </div>
@@ -28,7 +28,7 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     <div class="stat-figure text-rose-500">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="h-10 w-10 stat-icon cursor-pointer"
+        class="w-10 h-10 cursor-pointer stat-icon"
         viewBox="0 0 24 24"
         fill="currentColor"
       >
@@ -43,7 +43,7 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     <div class="stat-figure text-cyan-500">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="h-10 w-10 stat-icon cursor-pointer"
+        class="w-10 h-10 cursor-pointer stat-icon"
         viewBox="0 0 24 24"
         fill="currentColor"
       >
@@ -55,10 +55,10 @@ defmodule HexafarmsWeb.DashboardLive.Components do
 
   def co2_gauge_icon(assigns) do
     ~H"""
-    <div class="stat-figure text-purple-500">
+    <div class="text-purple-500 stat-figure">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="h-10 w-10 stat-icon cursor-pointer"
+        class="w-10 h-10 cursor-pointer stat-icon"
         viewBox="0 0 24 24"
         fill="currentColor"
       >
@@ -73,7 +73,7 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     <div class="stat-figure text-amber-600">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="h-10 w-10 stat-icon cursor-pointer"
+        class="w-10 h-10 cursor-pointer stat-icon"
         viewBox="0 0 24 24"
         fill="currentColor"
       >
@@ -83,7 +83,6 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     """
   end
 
-  attr :card_color, :string, required: true
   attr :reference, :string, required: true
   attr :value, :string, required: true
   attr :metadata_key, :string, required: true
@@ -91,10 +90,10 @@ defmodule HexafarmsWeb.DashboardLive.Components do
 
   def greenhouse_info_card(assigns) do
     ~H"""
-    <div class={"bg-#{@card_color}-50 p-4 rounded-lg border border-#{@card_color}-100"}>
-      <div class="text-sm text-gray-600 font-medium mb-1">{@reference}</div>
+    <div class="p-4 rounded-lg border-cyan-200 bg-cyan-100">
+      <div class="mb-1 text-sm font-medium text-gray-600">{@reference}</div>
       <div class="text-xl font-bold text-gray-800">{@value}</div>
-      <div class="text-sm text-gray-500 mt-1">
+      <div class="mt-1 text-sm text-gray-500">
         {@metadata_key}: <span data-info={@metadata_key} class="font-medium">{@metadata_value}</span>
       </div>
     </div>
@@ -108,8 +107,8 @@ defmodule HexafarmsWeb.DashboardLive.Components do
 
   def bench_card(assigns) do
     ~H"""
-    <div class="bench-card bg-white p-5 rounded-xl shadow-md hover:shadow-lg border-l-4 bg-green-50 border-green-200 transition-all">
-      <div class="flex justify-between items-start mb-3">
+    <div class="p-5 transition-all bg-white border-l-4 border-green-200 shadow-md bench-card rounded-xl hover:shadow-lg">
+      <div class="flex items-start justify-between mb-3">
         <div>
           <h4 class="text-xl font-bold text-gray-800">
             {@reference}
@@ -118,16 +117,16 @@ defmodule HexafarmsWeb.DashboardLive.Components do
         </div>
       </div>
       <div class="space-y-2">
-        <div class="flex justify-between items-center text-sm">
+        <div class="flex items-center justify-between text-sm">
           <span class="text-gray-600">Growth Status</span>
           <span class="font-semibold text-green-600">{@growth_status}</span>
         </div>
-        <div class="flex justify-between items-center text-sm">
+        <div class="flex items-center justify-between text-sm">
           <span class="text-gray-600">Soil Moisture</span>
           <span class="font-semibold text-cyan-600">{@soil_moisture}</span>
         </div>
       </div>
-      <progress class="progress progress-success w-full mt-3 h-2" value="95" max="100"></progress>
+      <progress class="w-full h-2 mt-3 progress progress-success" value="95" max="100"></progress>
     </div>
     """
   end

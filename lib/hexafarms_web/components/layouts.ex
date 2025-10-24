@@ -135,7 +135,7 @@ defmodule HexafarmsWeb.Layouts do
         
     <!-- Logo and Brand -->
         <a
-          href={~p"/"}
+          href="#"
           class="btn btn-ghost text-xl font-bold text-success hover:text-success-focus transition-colors group"
         >
           <svg
@@ -289,6 +289,12 @@ defmodule HexafarmsWeb.Layouts do
   def section_icon(%{id: "growing-benches"} = assigns) do
     ~H"""
     <.icon name="hero-chart-bar" class="h-7 w-7 text-success" />
+    """
+  end
+
+  def section_icon(%{id: "area-weather-forecast"} = assigns) do
+    ~H"""
+    <.icon name="hero-sun" class="h-7 w-7 text-success" />
     """
   end
 end
