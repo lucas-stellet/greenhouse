@@ -57,6 +57,8 @@ defmodule Hexafarms do
   def fetch_greenhouse_data(greenhouse_id) do
     greenhouse = Enum.find(@greenhouses, fn gh -> gh.id == greenhouse_id end)
 
+    Process.sleep(1000)
+
     if greenhouse do
       {:ok, greenhouse}
     else
