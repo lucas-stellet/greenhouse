@@ -1,29 +1,28 @@
 <Layouts.app flash={@flash}>
   <div class="mb-8">
-    <h1 class="text-4xl font-bold text-gray-800 mb-2">Greenhouse Overview</h1>
-    <p class="text-gray-600 text-lg">
+    <h1 class="mb-2 text-4xl font-bold text-gray-800">{@greenhouse.name} Greenhouse Overview</h1>
+    <p class="text-lg text-gray-600">
       Real-time monitoring of environmental conditions and bench productivity
     </p>
   </div>
 
+  <%!-- General Information --%>
   <Layouts.section id="general-information">
     <:title>
       General Information
     </:title>
 
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 card-body bg-white">
+    <div class="grid grid-cols-1 gap-6 bg-white xl:grid-cols-2 card-body">
       <div class="xl:col-span-2">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <.greenhouse_info_card
-            card_color="cyan"
             reference="Greenhouse ID"
-            value="GH-2024-001"
+            value={@greenhouse.reference}
             metadata_key="Location Code"
-            metadata_value="NW-Section-3"
+            metadata_value={@greenhouse.location_code}
           />
 
           <.greenhouse_info_card
-            card_color="red"
             reference="Current Crop"
             value="Strawberries"
             metadata_key="Crop Variety"
@@ -31,7 +30,6 @@
           />
 
           <.greenhouse_info_card
-            card_color="blue"
             reference="Location"
             value="Sector A - North Wing"
             metadata_key="Supervisor"
@@ -39,7 +37,6 @@
           />
 
           <.greenhouse_info_card
-            card_color="green"
             reference="Planting Date"
             value={Date.new!(2025, 08, 10) |> Date.to_string()}
             metadata_key="Days Since Planting"
@@ -47,7 +44,6 @@
           />
 
           <.greenhouse_info_card
-            card_color="yellow"
             reference="Expected Harvest"
             value={Date.add(Date.new!(2025, 08, 10), 80) |> Date.to_string()}
             metadata_key="Days to Harvest"
@@ -61,15 +57,15 @@
       </div>
     </div>
   </Layouts.section>
-  
-<!-- Environmental Conditions -->
-  <Layouts.section id="environmental-conditions">
+
+  <%!-- Area weather forecast --%>
+  <Layouts.section id="area-weather-forecast">
     <:title>
-      Environmental Conditions
+      Area Weather Forecast
     </:title>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-      <.environmental_stats_card title="Temperature" measurement="22.5" unit="°C">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <.stats_card title="Temperature" measurement="22.5" unit="°C">
         <:icon>
           <.temperature_gauge_icon />
         </:icon>
@@ -77,9 +73,9 @@
         <:trend>
           Optimal range
         </:trend>
-      </.environmental_stats_card>
+      </.stats_card>
 
-      <.environmental_stats_card title="Air Humidity" measurement="68" unit="%">
+      <.stats_card title="Air Humidity" measurement="68" unit="%">
         <:icon>
           <.humidity_gauge_icon />
         </:icon>
@@ -87,9 +83,9 @@
         <:trend>
           Perfect Humidity
         </:trend>
-      </.environmental_stats_card>
+      </.stats_card>
 
-      <.environmental_stats_card title="CO₂ Level" measurement="650" unit="ppm">
+      <.stats_card title="CO₂ Level" measurement="650" unit="ppm">
         <:icon>
           <.co2_gauge_icon />
         </:icon>
@@ -97,9 +93,9 @@
         <:trend>
           Within target
         </:trend>
-      </.environmental_stats_card>
+      </.stats_card>
 
-      <.environmental_stats_card title="Soil Moisture" measurement="72" unit="%">
+      <.stats_card title="Soil Moisture" measurement="72" unit="%">
         <:icon>
           <.soil_moisture_gauge_icon />
         </:icon>
@@ -107,16 +103,66 @@
         <:trend>
           Well hydrated
         </:trend>
-      </.environmental_stats_card>
+      </.stats_card>
     </div>
   </Layouts.section>
 
+  <%!-- Environmental Conditions --%>
+  <Layouts.section id="environmental-conditions">
+    <:title>
+      Environmental Conditions
+    </:title>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <.stats_card title="Temperature" measurement="22.5" unit="°C">
+        <:icon>
+          <.temperature_gauge_icon />
+        </:icon>
+
+        <:trend>
+          Optimal range
+        </:trend>
+      </.stats_card>
+
+      <.stats_card title="Air Humidity" measurement="68" unit="%">
+        <:icon>
+          <.humidity_gauge_icon />
+        </:icon>
+
+        <:trend>
+          Perfect Humidity
+        </:trend>
+      </.stats_card>
+
+      <.stats_card title="CO₂ Level" measurement="650" unit="ppm">
+        <:icon>
+          <.co2_gauge_icon />
+        </:icon>
+
+        <:trend>
+          Within target
+        </:trend>
+      </.stats_card>
+
+      <.stats_card title="Soil Moisture" measurement="72" unit="%">
+        <:icon>
+          <.soil_moisture_gauge_icon />
+        </:icon>
+
+        <:trend>
+          Well hydrated
+        </:trend>
+      </.stats_card>
+    </div>
+  </Layouts.section>
+
+  <%!-- Growing Benches --%>
   <Layouts.section id="growing-benches">
     <:title>
       Growing Benches
     </:title>
 
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
       <.bench_card
         reference="B-16182"
         plants_active={120}
