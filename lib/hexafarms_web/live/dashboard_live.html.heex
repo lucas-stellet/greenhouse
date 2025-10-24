@@ -24,23 +24,27 @@
 
           <.greenhouse_info_card
             reference="Current Crop"
-            value="Strawberries"
+            value={@greenhouse.crop}
             metadata_key="Crop Variety"
-            metadata_value="Albion"
+            metadata_value={@greenhouse.variety}
           />
 
           <.greenhouse_info_card
             reference="Location"
-            value="Sector A - North Wing"
+            value={@greenhouse.location}
             metadata_key="Supervisor"
-            metadata_value="Maria Santos"
+            metadata_value={@greenhouse.supervisor}
           />
 
           <.greenhouse_info_card
             reference="Planting Date"
             value={Date.new!(2025, 08, 10) |> Date.to_string()}
             metadata_key="Days Since Planting"
-            metadata_value="30 days"
+            metadata_value={
+              Date.diff(Date.utc_today(), Date.new!(2025, 08, 10))
+              |> Integer.to_string()
+              |> Kernel.<>(" days")
+            }
           />
 
           <.greenhouse_info_card
@@ -65,29 +69,39 @@
     </:title>
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-      <.stats_card title="Temperature" measurement="22.5" unit="°C">
-        <:icon>
-          <.temperature_gauge_icon />
-        </:icon>
-      </.stats_card>
+      <.async_result :let={weather_forecast} assign={@weather_forecast}>
+        <:loading>
+          Loading weather forecast...
+        </:loading>
 
-      <.stats_card title="Feels Like" measurement="68" unit="%">
-        <:icon>
-          <.feels_like_gauge_icon />
-        </:icon>
-      </.stats_card>
+        <:failed>
+          Unable to load weather forecast at this time.
+        </:failed>
 
-      <.stats_card title="Air Humidity" measurement="650" unit="ppm">
-        <:icon>
-          <.humidity_gauge_icon />
-        </:icon>
-      </.stats_card>
+        <.stats_card title="Temperature" measurement={weather_forecast.temp} unit="°C">
+          <:icon>
+            <.temperature_gauge_icon />
+          </:icon>
+        </.stats_card>
 
-      <.stats_card title="Precipitation" measurement="72" unit="%">
-        <:icon>
-          <.precipitation_gauge_icon />
-        </:icon>
-      </.stats_card>
+        <.stats_card title="Feels Like" measurement={weather_forecast.feelslike} unit="°C">
+          <:icon>
+            <.feels_like_gauge_icon />
+          </:icon>
+        </.stats_card>
+
+        <.stats_card title="Air Humidity" measurement={weather_forecast.humidity} unit="%">
+          <:icon>
+            <.humidity_gauge_icon />
+          </:icon>
+        </.stats_card>
+
+        <.stats_card title="Precipitation" measurement={weather_forecast.precip_mm} unit="mm">
+          <:icon>
+            <.precipitation_gauge_icon />
+          </:icon>
+        </.stats_card>
+      </.async_result>
     </div>
   </Layouts.section>
 
