@@ -272,7 +272,7 @@ defmodule HexafarmsWeb.Layouts do
     """
   end
 
-  attr :id, :atom, required: true
+  attr :id, :string, required: true
 
   def section_icon(%{id: "environmental-conditions"} = assigns) do
     ~H"""
