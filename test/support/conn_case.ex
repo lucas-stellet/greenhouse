@@ -19,15 +19,14 @@ defmodule HexafarmsWeb.ConnCase do
 
   using do
     quote do
+      use HexafarmsWeb, :verified_routes
+      import HexafarmsWeb.ConnCase
+      import Phoenix.ConnTest
+      import Plug.Conn
       # The default endpoint for testing
       @endpoint HexafarmsWeb.Endpoint
 
-      use HexafarmsWeb, :verified_routes
-
       # Import conveniences for testing with connections
-      import Plug.Conn
-      import Phoenix.ConnTest
-      import HexafarmsWeb.ConnCase
     end
   end
 
