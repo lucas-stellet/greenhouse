@@ -1,195 +1,236 @@
 <Layouts.app flash={@flash}>
-  <div class="mb-8">
-    <h1 class="mb-2 text-4xl font-bold text-gray-800">{@greenhouse.name} Greenhouse Overview</h1>
-    <p class="text-lg text-gray-600">
-      Real-time monitoring of environmental conditions and bench productivity
-    </p>
-  </div>
+  <.async_result :let={greenhouse} assign={@greenhouse}>
+    <:loading>
+      <div class="mb-8">
+        <h1 class="mb-2 text-4xl font-bold text-gray-800">
+          <span class="loading">...</span> Greenhouse Overview
+        </h1>
+        <p class="text-lg text-gray-600">
+          Real-time monitoring of environmental conditions and bench productivity
+        </p>
+      </div>
 
-  <%!-- General Information --%>
-  <Layouts.section id="general-information">
-    <:title>
-      General Information
-    </:title>
+      <Layouts.section loading={true} id="general-information">
+        <:title>
+          General Information
+        </:title>
+      </Layouts.section>
 
-    <div class="grid grid-cols-1 gap-6 bg-white xl:grid-cols-2 card-body">
-      <div class="xl:col-span-2">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <.greenhouse_info_card
-            reference="Greenhouse ID"
-            value={@greenhouse.reference}
-            metadata_key="Location Code"
-            metadata_value={@greenhouse.location_code}
-          />
+      <Layouts.section loading={true} id="area-weather-forecast">
+        <:title>
+          Area Weather Forecast
+        </:title>
+      </Layouts.section>
 
-          <.greenhouse_info_card
-            reference="Current Crop"
-            value={@greenhouse.crop}
-            metadata_key="Crop Variety"
-            metadata_value={@greenhouse.variety}
-          />
+      <Layouts.section loading={true} id="environmental-conditions">
+        <:title>
+          Environmental Conditions
+        </:title>
+      </Layouts.section>
 
-          <.greenhouse_info_card
-            reference="Location"
-            value={@greenhouse.location}
-            metadata_key="Supervisor"
-            metadata_value={@greenhouse.supervisor}
-          />
+      <Layouts.section loading={true} id="growing-benches">
+        <:title>
+          Growing Benches
+        </:title>
+      </Layouts.section>
+    </:loading>
 
-          <.greenhouse_info_card
-            reference="Planting Date"
-            value={Date.new!(2025, 08, 10) |> Date.to_string()}
-            metadata_key="Days Since Planting"
-            metadata_value={
-              Date.diff(Date.utc_today(), Date.new!(2025, 08, 10))
-              |> Integer.to_string()
-              |> Kernel.<>(" days")
-            }
-          />
+    <:failed></:failed>
 
-          <.greenhouse_info_card
-            reference="Expected Harvest"
-            value={Date.add(Date.new!(2025, 08, 10), 80) |> Date.to_string()}
-            metadata_key="Days to Harvest"
-            metadata_value={
-              Date.diff(Date.add(Date.new!(2025, 08, 10), 80), Date.utc_today())
-              |> Integer.to_string()
-              |> Kernel.<>(" days")
-            }
-          />
+    <div class="mb-8">
+      <h1 class="mb-2 text-4xl font-bold text-gray-800">
+        {greenhouse.name} Greenhouse Overview
+      </h1>
+      <p class="text-lg text-gray-600">
+        Real-time monitoring of environmental conditions and bench productivity
+      </p>
+    </div>
+
+    <%!-- General Information --%>
+    <Layouts.section id="general-information">
+      <:title>
+        General Information
+      </:title>
+
+      <div class="grid grid-cols-1 gap-6 bg-white xl:grid-cols-2 card-body">
+        <div class="xl:col-span-2">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <.greenhouse_info_card
+              reference="Greenhouse ID"
+              value={greenhouse.reference}
+              metadata_key="Location Code"
+              metadata_value={greenhouse.location_code}
+            />
+
+            <.greenhouse_info_card
+              reference="Current Crop"
+              value={greenhouse.crop}
+              metadata_key="Crop Variety"
+              metadata_value={greenhouse.variety}
+            />
+
+            <.greenhouse_info_card
+              reference="Location"
+              value={greenhouse.location}
+              metadata_key="Supervisor"
+              metadata_value={greenhouse.supervisor}
+            />
+
+            <.greenhouse_info_card
+              reference="Planting Date"
+              value={Date.new!(2025, 08, 10) |> Date.to_string()}
+              metadata_key="Days Since Planting"
+              metadata_value={
+                Date.diff(Date.utc_today(), Date.new!(2025, 08, 10))
+                |> Integer.to_string()
+                |> Kernel.<>(" days")
+              }
+            />
+
+            <.greenhouse_info_card
+              reference="Expected Harvest"
+              value={Date.add(Date.new!(2025, 08, 10), 80) |> Date.to_string()}
+              metadata_key="Days to Harvest"
+              metadata_value={
+                Date.diff(Date.add(Date.new!(2025, 08, 10), 80), Date.utc_today())
+                |> Integer.to_string()
+                |> Kernel.<>(" days")
+              }
+            />
+          </div>
         </div>
       </div>
-    </div>
-  </Layouts.section>
+    </Layouts.section>
 
-  <%!-- Area weather forecast --%>
-  <Layouts.section id="area-weather-forecast">
-    <:title>
-      Area Weather Forecast
-    </:title>
+    <%!-- Area weather forecast --%>
+    <Layouts.section id="area-weather-forecast">
+      <:title>
+        Area Weather Forecast
+      </:title>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-      <.async_result :let={weather_forecast} assign={@weather_forecast}>
-        <:loading>
-          <.stats_card loading={true} />
-          <.stats_card loading={true} />
-          <.stats_card loading={true} />
-          <.stats_card loading={true} />
-        </:loading>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <.async_result :let={weather_forecast} assign={@weather_forecast}>
+          <:loading>
+            <.stats_card loading={true} />
+            <.stats_card loading={true} />
+            <.stats_card loading={true} />
+            <.stats_card loading={true} />
+          </:loading>
 
-        <:failed :let={{:error, reason}}>
-          <p class="text-red-600">{reason}</p>
-        </:failed>
+          <:failed :let={{:error, reason}}>
+            <p class="text-red-600">{reason}</p>
+          </:failed>
 
-        <.stats_card title="Temperature" measurement={weather_forecast.temp} unit="°C">
-          <:icon>
-            <.temperature_gauge_icon />
-          </:icon>
-        </.stats_card>
+          <.stats_card title="Temperature" measurement={weather_forecast.temp} unit="°C">
+            <:icon>
+              <.temperature_gauge_icon />
+            </:icon>
+          </.stats_card>
 
-        <.stats_card title="Feels Like" measurement={weather_forecast.feelslike} unit="°C">
-          <:icon>
-            <.feels_like_gauge_icon />
-          </:icon>
-        </.stats_card>
+          <.stats_card title="Feels Like" measurement={weather_forecast.feelslike} unit="°C">
+            <:icon>
+              <.feels_like_gauge_icon />
+            </:icon>
+          </.stats_card>
 
-        <.stats_card title="Air Humidity" measurement={weather_forecast.humidity} unit="%">
-          <:icon>
-            <.humidity_gauge_icon />
-          </:icon>
-        </.stats_card>
+          <.stats_card title="Air Humidity" measurement={weather_forecast.humidity} unit="%">
+            <:icon>
+              <.humidity_gauge_icon />
+            </:icon>
+          </.stats_card>
 
-        <.stats_card title="Precipitation" measurement={weather_forecast.precip_mm} unit="mm">
-          <:icon>
-            <.precipitation_gauge_icon />
-          </:icon>
-        </.stats_card>
-      </.async_result>
-    </div>
-  </Layouts.section>
+          <.stats_card title="Precipitation" measurement={weather_forecast.precip_mm} unit="mm">
+            <:icon>
+              <.precipitation_gauge_icon />
+            </:icon>
+          </.stats_card>
+        </.async_result>
+      </div>
+    </Layouts.section>
 
-  <%!-- Environmental Conditions --%>
-  <Layouts.section id="environmental-conditions">
-    <:title>
-      Environmental Conditions
-    </:title>
+    <%!-- Environmental Conditions --%>
+    <Layouts.section id="environmental-conditions">
+      <:title>
+        Environmental Conditions
+      </:title>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-      <.async_result :let={environment_conditions} assign={@environment_conditions}>
-        <:loading>
-          <.stats_card loading={true} />
-          <.stats_card loading={true} />
-          <.stats_card loading={true} />
-          <.stats_card loading={true} />
-        </:loading>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <.async_result :let={environment_conditions} assign={@environment_conditions}>
+          <:loading>
+            <.stats_card loading={true} />
+            <.stats_card loading={true} />
+            <.stats_card loading={true} />
+            <.stats_card loading={true} />
+          </:loading>
 
-        <:failed :let={{:error, reason}}>
-          <p class="text-red-600">{reason}</p>
-        </:failed>
+          <:failed :let={{:error, reason}}>
+            <p class="text-red-600">{reason}</p>
+          </:failed>
 
-        <.stats_card
-          title="Temperature"
-          measurement={environment_conditions.temperature}
-          unit="°C"
-        >
-          <:icon>
-            <.temperature_gauge_icon />
-          </:icon>
-        </.stats_card>
+          <.stats_card
+            title="Temperature"
+            measurement={environment_conditions.temperature}
+            unit="°C"
+          >
+            <:icon>
+              <.temperature_gauge_icon />
+            </:icon>
+          </.stats_card>
 
-        <.stats_card title="Air Humidity" measurement={environment_conditions.humidity} unit="%">
-          <:icon>
-            <.humidity_gauge_icon />
-          </:icon>
-        </.stats_card>
+          <.stats_card title="Air Humidity" measurement={environment_conditions.humidity} unit="%">
+            <:icon>
+              <.humidity_gauge_icon />
+            </:icon>
+          </.stats_card>
 
-        <.stats_card
-          title="CO₂ Level"
-          measurement={environment_conditions.co2_levels}
-          unit="ppm"
-        >
-          <:icon>
-            <.co2_gauge_icon />
-          </:icon>
-        </.stats_card>
+          <.stats_card
+            title="CO₂ Level"
+            measurement={environment_conditions.co2_levels}
+            unit="ppm"
+          >
+            <:icon>
+              <.co2_gauge_icon />
+            </:icon>
+          </.stats_card>
 
-        <.stats_card
-          title="Soil Moisture"
-          measurement={environment_conditions.soil_moisture}
-          unit="%"
-        >
-          <:icon>
-            <.soil_moisture_gauge_icon />
-          </:icon>
-        </.stats_card>
-      </.async_result>
-    </div>
-  </Layouts.section>
+          <.stats_card
+            title="Soil Moisture"
+            measurement={environment_conditions.soil_moisture}
+            unit="%"
+          >
+            <:icon>
+              <.soil_moisture_gauge_icon />
+            </:icon>
+          </.stats_card>
+        </.async_result>
+      </div>
+    </Layouts.section>
 
-  <%!-- Growing Benches --%>
-  <Layouts.section id="growing-benches">
-    <:title>
-      Growing Benches
-    </:title>
+    <%!-- Growing Benches --%>
+    <Layouts.section id="growing-benches">
+      <:title>
+        Growing Benches
+      </:title>
 
-    <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
-      <.async_result :let={benches} assign={@benches}>
-        <:loading>
-          <.bench_card loading={true} />
-        </:loading>
+      <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <.async_result :let={benches} assign={@benches}>
+          <:loading>
+            <.bench_card loading={true} />
+          </:loading>
 
-        <:failed :let={{:error, reason}}>
-          <p class="text-red-600">{reason}</p>
-        </:failed>
+          <:failed :let={{:error, reason}}>
+            <p class="text-red-600">{reason}</p>
+          </:failed>
 
-        <.bench_card
-          :for={bench <- benches}
-          reference={bench.reference}
-          plants_active={bench.plants_active}
-          growth_status={bench.growth_status}
-          soil_moisture={bench.soil_moisture}
-        />
-      </.async_result>
-    </div>
-  </Layouts.section>
+          <.bench_card
+            :for={bench <- benches}
+            reference={bench.reference}
+            plants_active={bench.plants_active}
+            growth_status={bench.growth_status}
+            soil_moisture={bench.soil_moisture}
+          />
+        </.async_result>
+      </div>
+    </Layouts.section>
+  </.async_result>
 </Layouts.app>
