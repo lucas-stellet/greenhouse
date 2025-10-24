@@ -108,6 +108,15 @@
         Area Weather Forecast
       </:title>
 
+      <:action>
+        <.button
+          variant="primary"
+          phx-click="sync_weather_forecast"
+        >
+          Sync now
+        </.button>
+      </:action>
+
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
         <.async_result :let={weather_forecast} assign={@weather_forecast}>
           <:loading>

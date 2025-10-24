@@ -33,6 +33,23 @@ defmodule HexafarmsWeb.DashboardLive do
   def handle_async(:fetch_greenhouse, {:error, {:error, reason}}, socket) do
     greenhouse = socket.assigns.greenhouse
 
-    {:noreply, assign(socket, :org, AsyncResult.failed(greenhouse, {:exit, reason}))}
+    {:noreply, assign(socket, :greenhouse, AsyncResult.failed(greenhouse, {:exit, reason}))}
+  end
+
+  def handle_async(:fetch_weather_forecast, {:ok, {:ok, %{weather_forecast: fetched_weather_forecast}}}, socket) do
+    weather_forecast = socket.assigns.weather_forecast
+
+    socket
+    |> assign(:weather_forecast, AsyncResult.ok(weather_forecast, fetched_weather_forecast))
+    |> then(&{:noreply, &1})
+  end
+
+  def handle_event("sync_weather_forecast", _params, socket) do
+    greenhouse = socket.assigns.greenhouse.result
+
+    socket
+    |> assign(:weather_forecast, AsyncResult.loading())
+    |> start_async(:fetch_weather_forecast, fn -> Hexafarms.get_area_weather_forecast(greenhouse.location) end)
+    |> then(&{:noreply, &1})
   end
 end
