@@ -2,15 +2,33 @@ defmodule HexafarmsWeb.DashboardLive.Components do
   @moduledoc false
   use HexafarmsWeb, :html
 
-  attr :title, :string, required: true
-  attr :measurement, :string, required: true
-  attr :unit, :string, required: true
+  attr :title, :string, default: ""
+  attr :measurement, :string, default: ""
+  attr :unit, :string, default: ""
+  attr :loading, :boolean, default: false
   slot :icon
+
+  def stats_card(%{loading: true} = assigns) do
+    ~H"""
+    <div class="transition-shadow bg-white shadow-lg stat rounded-2xl">
+      <div class="stat-figure">
+        <div class="w-10 h-10 bg-gray-200 rounded-full animate-pulse"></div>
+      </div>
+      <div class="mb-2 font-medium text-gray-600 stat-title">
+        <div class="w-24 h-4 bg-gray-200 rounded animate-pulse"></div>
+      </div>
+      <div class="text-3xl text-gray-800 stat-value">
+        <div class="w-32 h-8 bg-gray-200 rounded animate-pulse"></div>
+      </div>
+    </div>
+    """
+  end
 
   def stats_card(assigns) do
     ~H"""
     <div class="transition-shadow bg-white shadow-lg stat rounded-2xl hover:shadow-xl fade-in fade-in-delay-1">
       {render_slot(@icon)}
+
       <div class="font-medium text-gray-600 stat-title">{@title}</div>
       <div class="text-3xl text-gray-800 stat-value">
         <span>{@measurement}</span><span class="text-2xl">{@unit}</span>
@@ -116,10 +134,27 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     """
   end
 
-  attr :reference, :string, required: true
-  attr :value, :string, required: true
-  attr :metadata_key, :string, required: true
-  attr :metadata_value, :string, required: true
+  attr :reference, :string, default: ""
+  attr :value, :string, default: ""
+  attr :metadata_key, :string, default: ""
+  attr :metadata_value, :string, default: ""
+  attr :loading, :boolean, default: false
+
+  def greenhouse_info_card(%{loading: true} = assigns) do
+    ~H"""
+    <div class="p-4 rounded-lg border-cyan-200 bg-cyan-100">
+      <div class="mb-1 text-sm font-medium text-gray-600">
+        <div class="w-20 h-3 bg-cyan-300 rounded animate-pulse"></div>
+      </div>
+      <div class="text-xl font-bold text-gray-800">
+        <div class="w-32 h-6 bg-cyan-300 rounded animate-pulse"></div>
+      </div>
+      <div class="mt-1 text-sm text-gray-500">
+        <div class="w-40 h-3 bg-cyan-300 rounded animate-pulse"></div>
+      </div>
+    </div>
+    """
+  end
 
   def greenhouse_info_card(assigns) do
     ~H"""
@@ -133,10 +168,35 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     """
   end
 
-  attr :reference, :string, required: true
-  attr :plants_active, :integer, required: true
-  attr :growth_status, :string, required: true
-  attr :soil_moisture, :string, required: true
+  attr :reference, :string, default: ""
+  attr :plants_active, :integer, default: 0
+  attr :growth_status, :string, default: ""
+  attr :soil_moisture, :string, default: ""
+  attr :loading, :boolean, default: false
+
+  def bench_card(%{loading: true} = assigns) do
+    ~H"""
+    <div class="p-5 transition-all bg-white border-l-4 border-green-200 shadow-md bench-card rounded-xl">
+      <div class="flex items-start justify-between mb-3">
+        <div class="w-full">
+          <div class="w-24 h-6 mb-2 bg-gray-200 rounded animate-pulse"></div>
+          <div class="w-32 h-4 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-sm">
+          <div class="w-24 h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="w-16 h-4 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <div class="w-24 h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="w-16 h-4 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+      </div>
+      <div class="w-full h-2 mt-3 bg-gray-200 rounded animate-pulse"></div>
+    </div>
+    """
+  end
 
   def bench_card(assigns) do
     ~H"""
