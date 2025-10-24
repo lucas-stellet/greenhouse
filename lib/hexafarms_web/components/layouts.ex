@@ -97,31 +97,31 @@ defmodule HexafarmsWeb.Layouts do
   """
   def theme_toggle(assigns) do
     ~H"""
-    <div class="card relative flex flex-row items-center border-2 border-base-300 bg-base-300 rounded-full">
+    <div class="relative flex flex-row items-center border-2 rounded-full card border-base-300 bg-base-300">
       <div class="absolute w-1/3 h-full rounded-full border-1 border-base-200 bg-base-100 brightness-200 left-0 [[data-theme=light]_&]:left-1/3 [[data-theme=dark]_&]:left-2/3 transition-[left]" />
 
       <button
-        class="flex p-2 cursor-pointer w-1/3"
+        class="flex w-1/3 p-2 cursor-pointer"
         phx-click={JS.dispatch("phx:set-theme")}
         data-phx-theme="system"
       >
-        <.icon name="hero-computer-desktop-micro" class="size-4 opacity-75 hover:opacity-100" />
+        <.icon name="hero-computer-desktop-micro" class="opacity-75 size-4 hover:opacity-100" />
       </button>
 
       <button
-        class="flex p-2 cursor-pointer w-1/3"
+        class="flex w-1/3 p-2 cursor-pointer"
         phx-click={JS.dispatch("phx:set-theme")}
         data-phx-theme="light"
       >
-        <.icon name="hero-sun-micro" class="size-4 opacity-75 hover:opacity-100" />
+        <.icon name="hero-sun-micro" class="opacity-75 size-4 hover:opacity-100" />
       </button>
 
       <button
-        class="flex p-2 cursor-pointer w-1/3"
+        class="flex w-1/3 p-2 cursor-pointer"
         phx-click={JS.dispatch("phx:set-theme")}
         data-phx-theme="dark"
       >
-        <.icon name="hero-moon-micro" class="size-4 opacity-75 hover:opacity-100" />
+        <.icon name="hero-moon-micro" class="opacity-75 size-4 hover:opacity-100" />
       </button>
     </div>
     """
@@ -129,14 +129,14 @@ defmodule HexafarmsWeb.Layouts do
 
   def topbar(assigns) do
     ~H"""
-    <header class="navbar bg-base-100 shadow-md sticky top-0 z-50 border-b-2 border-success/20">
+    <header class="sticky top-0 z-50 border-b-2 shadow-md navbar bg-base-100 border-success/20">
       <!-- Left Section - Mobile Menu + Logo -->
-      <div class="navbar-start gap-2">
+      <div class="gap-2 navbar-start">
         
     <!-- Logo and Brand -->
         <a
           href="#"
-          class="btn btn-ghost text-xl font-bold text-success hover:text-success-focus transition-colors group"
+          class="text-xl font-bold transition-colors btn btn-ghost text-success hover:text-success-focus group"
         >
           <svg
             class="w-8 h-8 group-hover:rotate-[360deg] transition-transform duration-500 ease-in-out"
@@ -155,14 +155,14 @@ defmodule HexafarmsWeb.Layouts do
       </div>
       
     <!-- Right Section - Actions and User -->
-      <div class="navbar-end gap-2">
+      <div class="gap-2 navbar-end">
         <!-- User Avatar with Dropdown -->
         <div class="dropdown dropdown-end">
           <label
             tabindex="0"
-            class="btn btn-ghost btn-circle avatar hover:scale-110 transition-transform duration-200"
+            class="transition-transform duration-200 btn btn-ghost btn-circle avatar hover:scale-110"
           >
-            <div class="w-10 rounded-full bg-success text-success-content flex items-center justify-center font-bold">
+            <div class="flex items-center justify-center w-10 font-bold rounded-full bg-success text-success-content">
               <div class="avatar placeholder mt-1.5">
                 <span class="text-sm font-bold">LS</span>
               </div>
@@ -180,7 +180,7 @@ defmodule HexafarmsWeb.Layouts do
               <a href="#" class="hover:bg-success/10">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  class="h-4 w-4"
+                  class="w-4 h-4"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -199,7 +199,7 @@ defmodule HexafarmsWeb.Layouts do
               <a href="#" class="hover:bg-success/10">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  class="h-4 w-4"
+                  class="w-4 h-4"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -220,7 +220,7 @@ defmodule HexafarmsWeb.Layouts do
                 Settings
               </a>
             </li>
-            <div class="divider my-1"></div>
+            <div class="my-1 divider"></div>
             <li>
               <a
                 href="#"
@@ -229,7 +229,7 @@ defmodule HexafarmsWeb.Layouts do
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  class="h-4 w-4"
+                  class="w-4 h-4"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -252,16 +252,33 @@ defmodule HexafarmsWeb.Layouts do
   end
 
   attr :id, :string, required: true
+  attr :loading, :boolean, default: false
   slot :title, required: true, doc: "the title of the section"
-  slot :inner_block, required: true
+  slot :inner_block
+
+  def section(%{loading: true} = assigns) do
+    ~H"""
+    <section
+      id={@id}
+      class="p-4 my-4 lg:p-6"
+    >
+      <h3 class="flex items-center gap-3 mb-6 text-2xl font-bold text-gray-800">
+        <div class="w-7 h-7 bg-gray-200 rounded animate-pulse"></div>
+        <div class="w-48 h-7 bg-gray-200 rounded animate-pulse"></div>
+      </h3>
+
+      {render_slot(@inner_block)}
+    </section>
+    """
+  end
 
   def section(assigns) do
     ~H"""
     <section
       id={@id}
-      class="p-4 lg:p-6 my-4"
+      class="p-4 my-4 lg:p-6"
     >
-      <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+      <h3 class="flex items-center gap-3 mb-6 text-2xl font-bold text-gray-800">
         <.section_icon id={@id} />
 
         {render_slot(@title)}
