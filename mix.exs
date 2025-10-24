@@ -60,7 +60,8 @@ defmodule Hexafarms.MixProject do
       {:bandit, "~> 1.5"},
       {:styler, "~> 1.8", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7.12", only: [:dev, :test], runtime: false},
-      {:live_debugger, "~> 0.4.0", only: :dev}
+      {:live_debugger, "~> 0.4.0", only: :dev},
+      {:req, "~> 0.5.15"}
     ]
   end
 
