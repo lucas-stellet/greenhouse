@@ -100,4 +100,35 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     </div>
     """
   end
+
+  attr :reference, :string, required: true
+  attr :plants_active, :integer, required: true
+  attr :growth_status, :string, required: true
+  attr :soil_moisture, :string, required: true
+
+  def bench_card(assigns) do
+    ~H"""
+    <div class="bench-card bg-white p-5 rounded-xl shadow-md hover:shadow-lg border-l-4 bg-green-50 border-green-200 transition-all">
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <h4 class="text-xl font-bold text-gray-800">
+            {@reference}
+          </h4>
+          <p class="text-sm text-gray-500">{@plants_active} plants active</p>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-gray-600">Growth Status</span>
+          <span class="font-semibold text-green-600">{@growth_status}</span>
+        </div>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-gray-600">Soil Moisture</span>
+          <span class="font-semibold text-cyan-600">{@soil_moisture}</span>
+        </div>
+      </div>
+      <progress class="progress progress-success w-full mt-3 h-2" value="95" max="100"></progress>
+    </div>
+    """
+  end
 end
