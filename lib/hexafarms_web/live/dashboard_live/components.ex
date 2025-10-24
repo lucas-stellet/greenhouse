@@ -1,0 +1,103 @@
+defmodule HexafarmsWeb.DashboardLive.Components do
+  @moduledoc false
+  use HexafarmsWeb, :html
+
+  attr :title, :string, required: true
+  attr :measurement, :string, required: true
+  attr :unit, :string, required: true
+  slot :icon
+  slot :trend
+
+  def environmental_stats_card(assigns) do
+    ~H"""
+    <div class="stat bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow fade-in fade-in-delay-1">
+      {render_slot(@icon)}
+      <div class="stat-title text-gray-600 font-medium">{@title}</div>
+      <div class="stat-value text-3xl text-gray-800">
+        <span>{@measurement}</span><span class="text-2xl">{@unit}</span>
+      </div>
+      <div class="stat-desc text-gray-500">
+        {render_slot(@trend)}
+      </div>
+    </div>
+    """
+  end
+
+  def temperature_gauge_icon(assigns) do
+    ~H"""
+    <div class="stat-figure text-rose-500">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-10 w-10 stat-icon cursor-pointer"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M12 2C11.4477 2 11 2.44772 11 3V15.1707C10.0749 15.5825 9.4 16.5135 9.4 17.6C9.4 19.0359 10.5641 20.2 12 20.2C13.4359 20.2 14.6 19.0359 14.6 17.6C14.6 16.5135 13.9251 15.5825 13 15.1707V3C13 2.44772 12.5523 2 12 2ZM8 3C8 1.34315 9.34315 0 11 0H13C14.6569 0 16 1.34315 16 3V13.874C17.1956 15.0659 18 16.7421 18 18.6C18 21.5928 15.5928 24 12.6 24H11.4C8.40721 24 6 21.5928 6 18.6C6 16.7421 6.80437 15.0659 8 13.874V3Z" />
+      </svg>
+    </div>
+    """
+  end
+
+  def humidity_gauge_icon(assigns) do
+    ~H"""
+    <div class="stat-figure text-cyan-500">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-10 w-10 stat-icon cursor-pointer"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+      </svg>
+    </div>
+    """
+  end
+
+  def co2_gauge_icon(assigns) do
+    ~H"""
+    <div class="stat-figure text-purple-500">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-10 w-10 stat-icon cursor-pointer"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M17 7h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5zm-6 8H7c-1.71 0-3.1-1.39-3.1-3.1s1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-2z" />
+      </svg>
+    </div>
+    """
+  end
+
+  def soil_moisture_gauge_icon(assigns) do
+    ~H"""
+    <div class="stat-figure text-amber-600">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-10 w-10 stat-icon cursor-pointer"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M19 21H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2zM5 5v14h14V5H5zm2 12h10v-2H7v2zm0-4h10v-2H7v2zm0-4h10V7H7v2z" />
+      </svg>
+    </div>
+    """
+  end
+
+  attr :card_color, :string, required: true
+  attr :reference, :string, required: true
+  attr :value, :string, required: true
+  attr :metadata_key, :string, required: true
+  attr :metadata_value, :string, required: true
+
+  def greenhouse_info_card(assigns) do
+    ~H"""
+    <div class={"bg-#{@card_color}-50 p-4 rounded-lg border border-#{@card_color}-100"}>
+      <div class="text-sm text-gray-600 font-medium mb-1">{@reference}</div>
+      <div class="text-xl font-bold text-gray-800">{@value}</div>
+      <div class="text-sm text-gray-500 mt-1">
+        {@metadata_key}: <span data-info={@metadata_key} class="font-medium">{@metadata_value}</span>
+      </div>
+    </div>
+    """
+  end
+end
