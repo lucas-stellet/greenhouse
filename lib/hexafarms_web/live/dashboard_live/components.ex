@@ -144,13 +144,13 @@ defmodule HexafarmsWeb.DashboardLive.Components do
     ~H"""
     <div class="p-4 rounded-lg border-cyan-200 bg-cyan-100">
       <div class="mb-1 text-sm font-medium text-gray-600">
-        <div class="w-20 h-3 bg-cyan-300 rounded animate-pulse"></div>
+        <div class="w-20 h-3 rounded bg-cyan-300 animate-pulse"></div>
       </div>
       <div class="text-xl font-bold text-gray-800">
-        <div class="w-32 h-6 bg-cyan-300 rounded animate-pulse"></div>
+        <div class="w-32 h-6 rounded bg-cyan-300 animate-pulse"></div>
       </div>
       <div class="mt-1 text-sm text-gray-500">
-        <div class="w-40 h-3 bg-cyan-300 rounded animate-pulse"></div>
+        <div class="w-40 h-3 rounded bg-cyan-300 animate-pulse"></div>
       </div>
     </div>
     """
@@ -211,15 +211,14 @@ defmodule HexafarmsWeb.DashboardLive.Components do
       </div>
       <div class="space-y-2">
         <div class="flex items-center justify-between text-sm">
+          <span class="text-gray-600">Soil Moisture</span>
+          <span class="font-semibold text-cyan-600">{@soil_moisture}%</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
           <span class="text-gray-600">Growth Status</span>
           <span class="font-semibold text-green-600">{@growth_status}</span>
         </div>
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-gray-600">Soil Moisture</span>
-          <span class="font-semibold text-cyan-600">{@soil_moisture}</span>
-        </div>
       </div>
-      <progress class="w-full h-2 mt-3 progress progress-success" value="95" max="100"></progress>
     </div>
     """
   end
