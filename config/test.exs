@@ -20,6 +20,8 @@ config :hexafarms, HexafarmsWeb.Endpoint,
   secret_key_base: "pTi8G6VFJTogF29r2AeMnUqLuW3o0oI4nW/tjhLRNMcNR61l/QKmR8zWiv/1X99t",
   server: false
 
+config :hexafarms, WeatherForecast, adapter: WeatherForecastMock
+
 # Print only warnings and errors during test
 config :logger, level: :warning
 

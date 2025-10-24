@@ -62,6 +62,8 @@ config :hexafarms, HexafarmsWeb.Endpoint,
     ]
   ]
 
+config :hexafarms, WeatherForecast, adapter: WeatherForecast.Adapters.WeatherApi
+
 # Enable dev routes for dashboard and mailbox
 config :hexafarms, dev_routes: true
 

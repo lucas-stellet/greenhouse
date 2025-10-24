@@ -99,3 +99,7 @@ if config_env() == :prod do
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.
 end
+
+config :hexafarms, WeatherForecast.Adapters.WeatherApi,
+  api_key: System.fetch_env!("WEATHER_API_KEY"),
+  base_url: "http://api.weatherapi.com/v1/"
